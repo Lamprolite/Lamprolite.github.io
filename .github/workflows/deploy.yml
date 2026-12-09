@@ -1,10 +1,11 @@
 name: Deploy site
 
+# Source code lives on the "source" branch. Each push there builds the site
+# and commits the finished files to "master", which GitHub Pages serves.
 on:
   push:
     branches:
-      - master
-      - main
+      - source
     paths:
       - "assets/**"
       - "**.bib"
@@ -30,8 +31,7 @@ on:
       - "!README.md"
   pull_request:
     branches:
-      - master
-      - main
+      - source
     paths:
       - "assets/**"
       - "**.bib"
@@ -101,8 +101,11 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
+      - name: Serve files as-is (no second Jekyll run on GitHub Pages)
+        run: touch _site/.nojekyll
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: _site
+          branch: master
