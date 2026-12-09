@@ -1,0 +1,184 @@
+/* Site style tweaks (fonts + CV look).
+   Loaded through the theme's "google_fonts" stylesheet slot in _config.yml,
+   so the theme's own fonts (Roboto, Material Icons) are imported here as well. */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+@import url("https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Material+Icons&display=swap");
+
+html body,
+html body h1, html body h2, html body h3, html body h4, html body h6,
+html body .navbar, html body .btn, html body input {
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", Roboto, sans-serif !important;
+  word-break: keep-all; /* Korean: break lines between words, not inside them */
+}
+
+/* ---------- CV page ---------- */
+/* no bullet dots / timeline lines in front of entries */
+.cv ul,
+.cv li,
+.cv .list-group-item {
+  list-style: none;
+}
+.cv li::marker {
+  content: "";
+}
+.cv table.table-cv,
+.cv table.table-cv td {
+  border: none !important;
+}
+/* date badges: same width, aligned to the left edge of the column */
+.cv .date-column {
+  text-align: left !important;
+}
+.cv .date-column .badge {
+  display: inline-block;
+  width: 7.2rem;
+  min-width: 0 !important;
+  text-align: center;
+  font-weight: 600 !important;
+}
+
+/* CV table of contents on the left: no scrollbar */
+#toc-sidebar {
+  overflow: visible !important;
+  max-height: none !important;
+  scrollbar-width: none;
+}
+#toc-sidebar::-webkit-scrollbar {
+  display: none;
+}
+/* line the date badge up with the entry title next to it */
+.cv .date-column .table-cv {
+  margin-top: 0.4rem;
+}
+/* Projects/Awards entries: same left indent and spacing as Experience */
+.cv .col-md-10 > h6:not([class*="ml-"]),
+.cv .col-md-10 > p,
+.cv .col-md-10 > ul.items {
+  margin-left: 1.5rem;
+}
+.cv .col-md-10 > p {
+  font-size: 0.95rem;
+  margin-bottom: 0.2rem;
+}
+.cv ul.items {
+  padding-left: 0;
+  margin-left: 1.5rem;
+}
+.cv ul.items .item {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+/* ---------- Teaching page (timeline cards, same look as CV) ---------- */
+.tl-card {
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.5rem;
+  padding: 1.1rem 1.4rem 0.6rem;
+  margin-bottom: 1.5rem;
+  background: var(--global-card-bg-color);
+}
+.tl-heading {
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 0.9rem;
+}
+.tl-row {
+  display: flex;
+  gap: 1.25rem;
+  padding: 0.55rem 0;
+}
+.tl-row + .tl-row {
+  border-top: 1px solid var(--global-divider-color);
+}
+.tl-date {
+  flex: 0 0 8.2rem;
+  padding-top: 0.15rem;
+}
+.tl-badge {
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.25rem;
+  color: var(--global-bg-color);
+  background: var(--global-theme-color);
+  white-space: nowrap;
+}
+.tl-body {
+  flex: 1;
+  min-width: 0;
+}
+.tl-title {
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.tl-org {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  margin-top: 0.1rem;
+}
+.tl-ko {
+  font-size: 0.82rem;
+  opacity: 0.6;
+  margin-top: 0.15rem;
+}
+.tl-link {
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-left: 0.4rem;
+  white-space: nowrap;
+}
+@media (max-width: 576px) {
+  .tl-row { flex-direction: column; gap: 0.3rem; }
+  .tl-date { flex: none; }
+  .tl-badge { width: auto; }
+}
+
+/* ---------- 지구뽀개기 logo ---------- */
+/* small logo in front of the name at the top-left (pages other than About) */
+.navbar-brand::before {
+  content: "";
+  display: inline-block;
+  width: 1.7rem;
+  height: 1.7rem;
+  margin-right: 0.45rem;
+  vertical-align: -0.4rem;
+  background: #fff url("/assets/img/jigu.png") center / 82% no-repeat;
+  border-radius: 50%;
+}
+/* outreach box on the About page */
+.outreach {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.4rem 0 0.4rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.6rem;
+  background: var(--global-card-bg-color);
+}
+.outreach img {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  background: #fff;
+  border-radius: 50%;
+  padding: 4px;
+}
+.outreach-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.outreach-desc {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* Title Case for the About page section headings (news / latest posts / selected publications) */
+article h2 > a {
+  text-transform: capitalize;
+}

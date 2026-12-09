@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://lamprolite.github.io/sitemap.xml
