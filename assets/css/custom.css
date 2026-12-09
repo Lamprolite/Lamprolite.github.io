@@ -5,7 +5,7 @@
 @import url("https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Material+Icons&display=swap");
 
 html body,
-html body h1, html body h2, html body h3, html body h4, html body h5, html body h6,
+html body h1, html body h2, html body h3, html body h4, html body h6,
 html body .navbar, html body .btn, html body input {
   font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", Roboto, sans-serif !important;
   word-break: keep-all; /* Korean: break lines between words, not inside them */
@@ -20,9 +20,6 @@ html body .navbar, html body .btn, html body input {
 }
 .cv li::marker {
   content: "";
-}
-.cv ul.timeline li::before {
-  display: none;
 }
 .cv table.table-cv,
 .cv table.table-cv td {
